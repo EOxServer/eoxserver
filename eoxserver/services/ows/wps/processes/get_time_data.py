@@ -103,7 +103,7 @@ class GetTimeDataProcess(Component):
             ).select_subclasses().get()
         except models.EOObject.DoesNotExist:
             raise InvalidInputValueError(
-                "collection", "Invalid collection name '%s'!" % collection
+                "collection", "Invalid collection name!"
             )
 
         if isinstance(model, (models.Collection, models.Mosaic)):
