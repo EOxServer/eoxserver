@@ -100,8 +100,8 @@ class InvalidOutputDefError(InvalidParameterValue):
         InvalidParameterValue.__init__(self, message, output_id)
 
 class InvalidInputError(InvalidParameterValue):
-    def __init__(self, input_id):
-        message = "Invalid input '%s'!"%(input_id)
+    def __init__(self, input_id, message=""):
+        message = "Invalid input '%s'! %s"%(input_id, message)
         InvalidParameterValue.__init__(self, message, input_id)
 
 class InvalidInputValueError(InvalidParameterValue):

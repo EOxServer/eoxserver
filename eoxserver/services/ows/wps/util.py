@@ -94,6 +94,7 @@ class InMemoryURLResolver(object):
 
     def _resolve_http(self, href, body=None, headers=None):
         """ Resolve the HTTP request."""
+        # FIXME: implement href filter to prevent SSRF
         try:
             with closing(request.urlopen(request.Request(href, body, dict(headers)))) as fobj:
                 return fobj.read()

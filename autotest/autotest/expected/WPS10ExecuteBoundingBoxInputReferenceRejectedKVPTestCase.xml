@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='iso-8859-1'?>
+<ows:ExceptionReport xmlns:ows="http://www.opengis.net/ows/2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.0.0" xml:lang="en" xsi:schemaLocation="http://www.opengis.net/ows/2.0 http://schemas.opengis.net/ows/2.0/owsAll.xsd">
+  <ows:Exception exceptionCode="InvalidParameterValue" locator="TC01:input00">
+    <ows:ExceptionText>Invalid input 'TC01:input00'! Input by reference is not allowed!</ows:ExceptionText>
+  </ows:Exception>
+</ows:ExceptionReport>

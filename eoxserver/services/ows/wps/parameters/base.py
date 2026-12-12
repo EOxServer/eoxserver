@@ -95,13 +95,19 @@ class Parameter(BaseParamMetadata):
                     resolved (downloaded and parsed) transparently.
                     If set to False the references must be handled
                     by the process.
+        allow_input_references
+                    Set this option to True to allow input references.
+                    By default the input references are rejected as invalid
+                    inputs.
     """
 
     def __init__(self, identifier=None, title=None, abstract=None,
-                 metadata=None, optional=False, resolve_input_references=True):
+                 metadata=None, optional=False, resolve_input_references=True,
+                 allow_input_references=False):
         super(Parameter, self).__init__(
             identifier=identifier, title=title, abstract=abstract
         )
         self.metadata = metadata or {}
         self.is_optional = optional
         self.resolve_input_references = resolve_input_references
+        self.allow_input_references = allow_input_references

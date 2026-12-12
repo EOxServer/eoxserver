@@ -282,6 +282,42 @@ class WPS10ExecuteLiteralDataRawOutputKVPTestCase(ContentTypeCheckMixIn, testbas
         # response: 67.1
         return (params, "kvp")
 
+class WPS10ExecuteLiteralInputReferenceRejectedTestCase(WPS10ExecuteMixIn, testbase.ExceptionTestCase):
+
+    def getRequest(self):
+        params = """<wps:Execute version="1.0.0" service="WPS"
+        xmlns:wps="http://www.opengis.net/wps/1.0.0"
+        xmlns:ows="http://www.opengis.net/ows/1.1"
+        xmlns:xlink="http://www.w3.org/1999/xlink">
+          <ows:Identifier>TC00:identity:literal</ows:Identifier>
+          <wps:DataInputs>
+            <wps:Input>
+              <ows:Identifier>input00</ows:Identifier>
+              <wps:Reference xlink:href="http://localhost:8080/test"/>
+            </wps:Input>
+          </wps:DataInputs>
+        </wps:Execute>
+        """
+        return (params, "xml")
+
+    def getExpectedHTTPStatus(self):
+        return 400
+
+    def getExpectedExceptionCode(self):
+        return "InvalidParameterValue"
+
+class WPS10ExecuteLiteralInputReferenceRejectedKVPTestCase(WPS10ExecuteMixIn, testbase.ExceptionTestCase):
+
+    def getRequest(self):
+        params = "service=WPS&version=1.0.0&request=Execute&identifier=TC00:identity:literal&DataInputs=input00=@xlink:href=http%3A%2F%2Flocalhost%3A8080%2Ftest"
+        return (params, "kvp")
+
+    def getExpectedHTTPStatus(self):
+        return 400
+
+    def getExpectedExceptionCode(self):
+        return "InvalidParameterValue"
+
 #TODO: Error - malformed XML request
 #TODO: Error - malformed KVP request
 #TODO: Error - invalid process identifier
@@ -353,13 +389,51 @@ class WPS10ExecuteBoundingBoxRawOutputTestCase(ContentTypeCheckMixIn, testbase.P
         # response: 0,1,2,3,http://www.opengis.net/def/crs/EPSG/0/4326
         return (params, "xml")
 
-
 class WPS10ExecuteBoundingBoxRawOutputKVPTestCase(ContentTypeCheckMixIn, testbase.PlainTextTestCase):
     expectedContentType = "text/plain"
     def getRequest(self):
         params = "service=WPS&version=1.0.0&request=Execute&identifier=TC01:identity:bbox&DataInputs=TC01:input00=0,1,2,3,ImageCRS&RawDataOutput=TC01:output00"
         # response: 0,1,2,3,ImageCRS
         return (params, "kvp")
+
+class WPS10ExecuteBoundingBoxInputReferenceRejectedTestCase(WPS10ExecuteMixIn, testbase.ExceptionTestCase):
+
+    def getRequest(self):
+        params = """<wps:Execute version="1.0.0" service="WPS"
+        xmlns:wps="http://www.opengis.net/wps/1.0.0"
+        xmlns:ows="http://www.opengis.net/ows/1.1"
+        xmlns:xlink="http://www.w3.org/1999/xlink">
+          <ows:Identifier>TC01:identity:bbox</ows:Identifier>
+          <wps:DataInputs>
+            <wps:Input>
+              <ows:Identifier>TC01:input00</ows:Identifier>
+              <wps:Reference xlink:href="http://localhost:8080/test"/>
+            </wps:Input>
+          </wps:DataInputs>
+          <wps:ResponseForm>
+            <wps:ResponseDocument lineage="true" storeExecuteResponse="false" status="false" />
+          </wps:ResponseForm>
+        </wps:Execute>
+        """
+        return (params, "xml")
+
+    def getExpectedHTTPStatus(self):
+        return 400
+
+    def getExpectedExceptionCode(self):
+        return "InvalidParameterValue"
+
+class WPS10ExecuteBoundingBoxInputReferenceRejectedKVPTestCase(WPS10ExecuteMixIn, testbase.ExceptionTestCase):
+
+    def getRequest(self):
+        params = "service=WPS&version=1.0.0&request=Execute&identifier=TC01:identity:bbox&DataInputs=TC01:input00=@xlink:href=http%3A%2F%2Flocalhost%3A8080%2Ftest&lineage=true"
+        return (params, "kvp")
+
+    def getExpectedHTTPStatus(self):
+        return 400
+
+    def getExpectedExceptionCode(self):
+        return "InvalidParameterValue"
 
 #TODO: Error - invalid input CRS
 #TODO: Error - invalid output CRS
@@ -543,7 +617,6 @@ class WPS10ExecuteComplexDataXMLRawOutputTestCase(ContentTypeCheckMixIn, Content
         """
         return (params, "xml")
 
-
 class WPS10ExecuteComplexDataTextRawOutputKVPTestCase(ContentTypeCheckMixIn, ContentDispositionCheckMixIn, testbase.PlainTextTestCase):
     expectedContentType = "text/plain; charset=utf-8"
     expectedContentDisposition = 'attachment; filename="test02_identity_complex.txt"'
@@ -689,6 +762,46 @@ class WPS10ExecuteComplexDataJPGRawOutputTestCase(ContentTypeCheckMixIn, Content
         </wps:Execute>
         """
         return (params, "xml")
+
+# ==============================================================================
+# WCS 1.0 Execute - Complex Data Tests (references)
+# ==============================================================================
+
+class WPS10ExecuteComplexDataInputReferenceRejectedTestCase(WPS10ExecuteMixIn, testbase.ExceptionTestCase):
+
+    def getRequest(self):
+        params = """<wps:Execute version="1.0.0" service="WPS"
+        xmlns:wps="http://www.opengis.net/wps/1.0.0"
+        xmlns:ows="http://www.opengis.net/ows/1.1"
+        xmlns:xlink="http://www.w3.org/1999/xlink">
+          <ows:Identifier>TC02:identity:complex</ows:Identifier>
+          <wps:DataInputs>
+            <wps:Input>
+              <ows:Identifier>TC02:input00</ows:Identifier>
+              <wps:Reference xlink:href="http://localhost:8080/test"/>
+            </wps:Input>
+          </wps:DataInputs>
+        </wps:Execute>
+        """
+        return (params, "xml")
+
+    def getExpectedHTTPStatus(self):
+        return 400
+
+    def getExpectedExceptionCode(self):
+        return "InvalidParameterValue"
+
+class WPS10ExecuteComplexDataInputReferenceRejectedKVPTestCase(WPS10ExecuteMixIn, testbase.ExceptionTestCase):
+
+    def getRequest(self):
+        params = "service=WPS&version=1.0.0&request=Execute&identifier=TC02:identity:complex&DataInputs=TC02:input00=@xlink:href=http%3A%2F%2Flocalhost%3A8080%2Ftest&lineage=true"
+        return (params, "kvp")
+
+    def getExpectedHTTPStatus(self):
+        return 400
+
+    def getExpectedExceptionCode(self):
+        return "InvalidParameterValue"
 
 # ==============================================================================
 # request parameter input test
