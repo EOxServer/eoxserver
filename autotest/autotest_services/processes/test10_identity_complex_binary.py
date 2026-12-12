@@ -51,6 +51,7 @@ class TestProcess10(Component):
                 FormatBinaryBase64("application/octet-stream"),
                 FormatBinaryRaw("application/octet-stream"),
             ],
+            allow_input_references=True,
         )),
     ]
 
