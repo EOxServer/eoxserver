@@ -84,8 +84,11 @@ def decode_raw_inputs(raw_inputs, input_defs, resolver):
             value = raw_value
         elif raw_value is not None:
             if isinstance(raw_value, InputReference):
+                if not input_def.allow_input_references:
+                    # reject an input reference unless it is explicitly allowed
+                    raise InvalidInputError(identifier, "Input by reference is not allowed!")
                 if not input_def.resolve_input_references:
-                    # do not resolve reference if this is explicitly required
+                    # do not resolve a reference if it is requested
                     # by the input definition
                     decoded_inputs[name] = raw_value
                     continue
